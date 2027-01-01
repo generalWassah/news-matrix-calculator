@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="An interactive calculator for NEWS matrices, general matrix operations, matrix exponentiation, and reversible transformations.">
+
+    <title>NEWS Matrix Calculator</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Main application module -->
+    <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <h1>NEWS Matrix Calculator</h1>
+
+            <p>
+                Generate NEWS matrices, perform matrix operations,
+                investigate odd-dimensional substitutions, and
+                explore matrix powers.
+            </p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ================================================== -->
+        <!-- SECTION 1: MATRIX INPUTS                           -->
+        <!-- ================================================== -->
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Matrix Inputs</h2>
+
+                <p>
+                    Configure matrices A and B independently.
+                    Each matrix can be a NEWS matrix or a normal matrix.
+                </p>
+            </div>
+
+            <div class="matrix-inputs">
+
+                <!-- MATRIX A -->
+                <article class="matrix-card" id="matrix-a-card">
+
+                    <div class="matrix-card-heading">
+                        <h3>Matrix A</h3>
+
+                        <span class="matrix-badge">Input A</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type-a">
+                            Matrix Type
+                        </label>
+
+                        <select id="type-a">
+                            <option value="news" selected>
+                                NEWS Matrix
+                            </option>
+
+                            <option value="normal">
+                                Normal Matrix
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- NEWS-specific controls for A -->
+                    <div id="news-controls-a">
+
+                        <div class="form-group">
+                            <label for="news-type-a">
+                                NEWS Matrix Type
+                            </label>
+
+                            <select id="news-type-a">
+                                <option value="north">North</option>
+                                <option value="east">East</option>
+                                <option value="west">West</option>
+                                <option value="south">South</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dimension-a">
+                                Dimension (n × n)
+                            </label>
+
+                            <input type="number" id="dimension-a" min="1" step="1" value="4">
+                        </div>
+
+                        <!-- Odd-dimensional substitution controls -->
+                        <div id="substitution-controls-a" class="substitution-panel" hidden>
+                            <h4>Odd-Dimensional Substitution</h4>
+
+                            <div class="form-group">
+                                <label for="substitution-type-a">
+                                    Substitution Type
+                                </label>
+
+                                <select id="substitution-type-a">
+                                    <option value="none">
+                                        None
+                                    </option>
+
+                                    <option value="row">
+                                        Substitute One Row
+                                    </option>
+
+                                    <option value="column">
+                                        Substitute One Column
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div id="substitution-index-group-a" class="form-group" hidden>
+                                <label for="substitution-index-a">
+                                    Row / Column Index (0-based)
+                                </label>
+
+                                <input type="number" id="substitution-index-a" min="1" step="1" value="0">
+
+                                <small>
+                                    Enter an index from 0 to n-1.
+                                </small>
+                            </div>
+
+                            <button type="button" id="apply-substitution-a" class="button button-secondary" hidden>
+                                Apply Substitution
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Normal matrix controls for A -->
+                    <div id="normal-controls-a" hidden>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="rows-a">
+                                    Rows
+                                </label>
+
+                                <input type="number" id="rows-a" min="1" step="1" value="3">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cols-a">
+                                    Columns
+                                </label>
+
+                                <input type="number" id="cols-a" min="1" step="1" value="3">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" id="generate-a" class="button button-primary">
+                            Generate Matrix A
+                        </button>
+
+                        <button type="button" id="clear-a" class="button button-outline">
+                            Clear A
+                        </button>
+                    </div>
+
+                    <div class="matrix-information">
+                        <span id="matrix-info-a">
+                            Matrix A: Not generated
+                        </span>
+                    </div>
+
+                    <div class="matrix-display-wrapper">
+                        <h4>Matrix A Values</h4>
+
+                        <div id="matrix-a" class="matrix-display" aria-label="Matrix A values">
+                            <p class="placeholder">
+                                Generate Matrix A to begin.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="copy-controls">
+                        <button type="button" id="copy-b-to-a" class="button button-small">
+                            Copy B → A
+                        </button>
+
+                        <button type="button" id="copy-result-to-a" class="button button-small">
+                            Copy Result → A
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <!-- MATRIX B -->
+                <article class="matrix-card" id="matrix-b-card">
+
+                    <div class="matrix-card-heading">
+                        <h3>Matrix B</h3>
+
+                        <span class="matrix-badge">Input B</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type-b">
+                            Matrix Type
+                        </label>
+
+                        <select id="type-b">
+                            <option value="news" selected>
+                                NEWS Matrix
+                            </option>
+
+                            <option value="normal">
+                                Normal Matrix
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- NEWS-specific controls for B -->
+                    <div id="news-controls-b">
+
+                        <div class="form-group">
+                            <label for="news-type-b">
+                                NEWS Matrix Type
+                            </label>
+
+                            <select id="news-type-b">
+                                <option value="north">North</option>
+                                <option value="east">East</option>
+                                <option value="west">West</option>
+                                <option value="south">South</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dimension-b">
+                                Dimension (n × n)
+                            </label>
+
+                            <input type="number" id="dimension-b" min="1" step="1" value="4">
+                        </div>
+
+                        <!-- Odd-dimensional substitution controls -->
+                        <div id="substitution-controls-b" class="substitution-panel" hidden>
+                            <h4>Odd-Dimensional Substitution</h4>
+
+                            <div class="form-group">
+                                <label for="substitution-type-b">
+                                    Substitution Type
+                                </label>
+
+                                <select id="substitution-type-b">
+                                    <option value="none">
+                                        None
+                                    </option>
+
+                                    <option value="row">
+                                        Substitute One Row
+                                    </option>
+
+                                    <option value="column">
+                                        Substitute One Column
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div id="substitution-index-group-b" class="form-group" hidden>
+                                <label for="substitution-index-b">
+                                    Row / Column Index (0-based)
+                                </label>
+
+                                <input type="number" id="substitution-index-b" min="1" step="1" value="0">
+
+                                <small>
+                                    Enter an index from 0 to n-1.
+                                </small>
+                            </div>
+
+                            <button type="button" id="apply-substitution-b" class="button button-secondary" hidden>
+                                Apply Substitution
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Normal matrix controls for B -->
+                    <div id="normal-controls-b" hidden>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="rows-b">
+                                    Rows
+                                </label>
+
+                                <input type="number" id="rows-b" min="1" step="1" value="3">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cols-b">
+                                    Columns
+                                </label>
+
+                                <input type="number" id="cols-b" min="1" step="1" value="3">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" id="generate-b" class="button button-primary">
+                            Generate Matrix B
+                        </button>
+
+                        <button type="button" id="clear-b" class="button button-outline">
+                            Clear B
+                        </button>
+                    </div>
+
+                    <div class="matrix-information">
+                        <span id="matrix-info-b">
+                            Matrix B: Not generated
+                        </span>
+                    </div>
+
+                    <div class="matrix-display-wrapper">
+                        <h4>Matrix B Values</h4>
+
+                        <div id="matrix-b" class="matrix-display" aria-label="Matrix B values">
+                            <p class="placeholder">
+                                Generate Matrix B to begin.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="copy-controls">
+                        <button type="button" id="copy-a-to-b" class="button button-small">
+                            Copy A → B
+                        </button>
+
+                        <button type="button" id="copy-result-to-b" class="button button-small">
+                            Copy Result → B
+                        </button>
+                    </div>
+
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- ================================================== -->
+        <!-- SECTION 2: MATRIX OPERATIONS                       -->
+        <!-- ================================================== -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2>Matrix Operations</h2>
+
+                <p>
+                    Choose an operation and select its input matrices.
+                    The current result can be used in subsequent operations.
+                </p>
+            </div>
+
+            <div class="operation-controls">
+
+                <div class="form-group">
+                    <label for="operation">
+                        Operation
+                    </label>
+
+                    <select id="operation">
+
+                        <optgroup label="Basic Operations">
+                            <option value="add">
+                                Addition: A + B
+                            </option>
+
+                            <option value="subtract">
+                                Subtraction: A − B
+                            </option>
+
+                            <option value="multiply">
+                                Multiplication: A × B
+                            </option>
+                        </optgroup>
+
+                        <optgroup label="Single-Matrix Operations">
+                            <option value="transpose">
+                                Transpose
+                            </option>
+
+                            <option value="determinant">
+                                Determinant
+                            </option>
+
+                            <option value="inverse">
+                                Inverse
+                            </option>
+
+                            <option value="rank">
+                                Rank
+                            </option>
+
+                            <option value="power">
+                                Matrix Exponentiation
+                            </option>
+                        </optgroup>
+
+                    </select>
+                </div>
+
+                <div id="operand-a-group" class="form-group">
+                    <label for="operand-a">
+                        First Operand
+                    </label>
+
+                    <select id="operand-a">
+                        <option value="A">Matrix A</option>
+                        <option value="B">Matrix B</option>
+                        <option value="R">Current Result</option>
+                    </select>
+                </div>
+
+                <div id="operand-b-group" class="form-group">
+                    <label for="operand-b">
+                        Second Operand
+                    </label>
+
+                    <select id="operand-b">
+                        <option value="B">Matrix B</option>
+                        <option value="A">Matrix A</option>
+                        <option value="R">Current Result</option>
+                    </select>
+                </div>
+
+                <div id="exponent-group" class="form-group" hidden>
+                    <label for="matrix-exponent">
+                        Exponent (k)
+                    </label>
+
+                    <input type="number" id="matrix-exponent" min="0" step="1" value="2">
+
+                    <small>
+                        Enter a non-negative integer.
+                        The zeroth power is the identity matrix.
+                    </small>
+                </div>
+
+                <div id="modulus-group" class="form-group">
+                    <label for="modulus">
+                        Modulus (Optional)
+                    </label>
+
+                    <input type="number" id="modulus" min="2" step="1"
+                        placeholder="Leave empty for ordinary arithmetic">
+
+                    <small>
+                        When supplied, apply modular reduction to
+                        the supported operation.
+                    </small>
+                </div>
+
+                <div class="button-group operation-buttons">
+
+                    <button type="button" id="calculate" class="button button-primary">
+                        Calculate
+                    </button>
+
+                    <button type="button" id="clear-result" class="button button-outline">
+                        Clear Result
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="operation-guidance" class="information-box" aria-live="polite">
+                Select an operation and its input matrices.
+            </div>
+
+        </section>
+
+
+        <!-- ================================================== -->
+        <!-- SECTION 3: CURRENT RESULT                          -->
+        <!-- ================================================== -->
+
+        <section class="panel result-panel">
+
+            <div class="section-heading">
+                <h2>Current Result</h2>
+
+                <p>
+                    This result can become an input to another
+                    matrix operation.
+                </p>
+            </div>
+
+            <div id="result-information" class="matrix-information" aria-live="polite">
+                No result available.
+            </div>
+
+            <div id="result" class="matrix-display result-display" aria-label="Current calculation result"
+                aria-live="polite">
+                <p class="placeholder">
+                    Your calculation result will appear here.
+                </p>
+            </div>
+
+            <div class="button-group result-buttons">
+
+                <button type="button" id="copy-result" class="button button-secondary">
+                    Copy Result
+                </button>
+
+                <button type="button" id="download-result" class="button button-outline">
+                    Download Result
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================== -->
+        <!-- SECTION 4: OPERATION HISTORY                       -->
+        <!-- ================================================== -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2>Operation History</h2>
+
+                <p>
+                    Review previous calculations and identify
+                    the source of the current result.
+                </p>
+            </div>
+
+            <div class="history-actions">
+                <button type="button" id="clear-history" class="button button-outline">
+                    Clear History
+                </button>
+            </div>
+
+            <div id="operation-history" class="history-container" aria-live="polite">
+                <p class="placeholder">
+                    No operations performed yet.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ================================================== -->
+        <!-- SECTION 5: APPLICATION MESSAGES                    -->
+        <!-- ================================================== -->
+
+        <div id="app-message" class="message-box" role="status" aria-live="polite" hidden></div>
+
+    </main>
+
+
+    <!-- ====================================================== -->
+    <!-- FOOTER                                                 -->
+    <!-- ====================================================== -->
+
+    <footer class="app-footer">
+        <p>
+            NEWS Matrix Calculator
+        </p>
+
+        <p>
+            Matrix generation, structured substitutions,
+            and general matrix operations.
+        </p>
+    </footer>
+
+</body>
+
+</html>

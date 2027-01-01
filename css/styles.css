@@ -1,0 +1,955 @@
+/* =========================================================
+   NEWS MATRIX CALCULATOR
+   File: css/styles.css
+   Purpose: Application styling and responsive layout
+   ========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL VARIABLES
+   ========================================================= */
+
+:root {
+    --primary: #173f72;
+    --primary-dark: #102e53;
+    --primary-light: #e8f0fa;
+
+    --secondary: #167d72;
+    --secondary-dark: #105e56;
+
+    --background: #f3f6fa;
+    --surface: #ffffff;
+
+    --text: #202938;
+    --text-muted: #687587;
+
+    --border: #d5dce6;
+    --border-dark: #b8c4d3;
+
+    --success: #167447;
+    --success-bg: #e8f7ef;
+
+    --danger: #b42318;
+    --danger-bg: #fff0ee;
+
+    --warning: #875b00;
+    --warning-bg: #fff7df;
+
+    --radius: 10px;
+    --radius-small: 6px;
+
+    --shadow:
+        0 3px 12px rgba(22, 43, 73, 0.07);
+
+    --transition: 0.2s ease;
+}
+
+
+/* =========================================================
+   2. RESET AND BASE STYLES
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: var(--text);
+    background: var(--background);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+input,
+select {
+    width: 100%;
+    min-width: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   3. HEADER
+   ========================================================= */
+
+.app-header {
+    padding: 30px 20px;
+    color: #ffffff;
+    background: var(--primary);
+    border-bottom: 5px solid var(--secondary);
+}
+
+.header-content {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.app-header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.65rem, 4vw, 2.4rem);
+    line-height: 1.25;
+    font-weight: 800;
+}
+
+.app-header p {
+    max-width: 850px;
+    margin: 0;
+    color: #e2eaf5;
+    font-size: 1rem;
+}
+
+
+/* =========================================================
+   4. MAIN CONTAINER
+   ========================================================= */
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+}
+
+.panel {
+    margin-bottom: 24px;
+    padding: 24px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    margin: 0 0 6px;
+    color: var(--primary);
+    font-size: 1.45rem;
+    font-weight: 800;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+
+/* =========================================================
+   5. MATRIX INPUT LAYOUT
+   ========================================================= */
+
+.matrix-inputs {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+    align-items: start;
+}
+
+.matrix-card {
+    min-width: 0;
+    padding: 20px;
+
+    background: #fbfcfe;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.matrix-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+
+    border-bottom: 2px solid var(--primary-light);
+}
+
+.matrix-card-heading h3 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.matrix-badge {
+    display: inline-block;
+    padding: 4px 10px;
+
+    color: var(--primary);
+    background: var(--primary-light);
+
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   6. FORM CONTROLS
+   ========================================================= */
+
+.form-group {
+    min-width: 0;
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+
+    color: var(--text);
+    font-size: 0.93rem;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select {
+    display: block;
+    min-height: 43px;
+    padding: 9px 11px;
+
+    color: var(--text);
+    background: #ffffff;
+
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-small);
+
+    outline: none;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(23, 63, 114, 0.12);
+}
+
+.form-group input:disabled,
+.form-group select:disabled {
+    background: #edf0f4;
+    color: var(--text-muted);
+}
+
+.form-group small {
+    display: block;
+    margin-top: 5px;
+
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+
+/* =========================================================
+   7. SUBSTITUTION CONTROLS
+   ========================================================= */
+
+.substitution-panel {
+    margin: 18px 0;
+    padding: 16px;
+
+    background: #f0f7ff;
+    border: 1px solid #c6dcf6;
+    border-left: 4px solid var(--secondary);
+
+    border-radius: var(--radius-small);
+}
+
+.substitution-panel h4 {
+    margin: 0 0 15px;
+    color: var(--primary);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.substitution-panel .form-group:last-of-type {
+    margin-bottom: 12px;
+}
+
+
+/* =========================================================
+   8. BUTTONS
+   ========================================================= */
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    min-height: 42px;
+    padding: 9px 15px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-align: center;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        transform var(--transition);
+}
+
+.button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.button:focus-visible {
+    outline: 3px solid rgba(22, 125, 114, 0.35);
+    outline-offset: 2px;
+}
+
+.button-primary {
+    color: #ffffff;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.button-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.button-secondary {
+    color: #ffffff;
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.button-secondary:hover:not(:disabled) {
+    background: var(--secondary-dark);
+    border-color: var(--secondary-dark);
+}
+
+.button-outline {
+    color: var(--primary);
+    background: #ffffff;
+    border-color: var(--border-dark);
+}
+
+.button-outline:hover:not(:disabled) {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.button-small {
+    min-height: 36px;
+    padding: 7px 11px;
+
+    color: var(--primary);
+    background: #ffffff;
+    border-color: var(--border);
+
+    font-size: 0.82rem;
+}
+
+.button-small:hover:not(:disabled) {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+
+/* =========================================================
+   9. MATRIX INFORMATION
+   ========================================================= */
+
+.matrix-information {
+    margin: 16px 0;
+    padding: 10px 12px;
+
+    color: var(--text-muted);
+    background: #f0f3f7;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   10. MATRIX DISPLAY AREA
+   ========================================================= */
+
+.matrix-display-wrapper {
+    margin-top: 20px;
+}
+
+.matrix-display-wrapper h4 {
+    margin: 0 0 12px;
+
+    color: var(--primary);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.matrix-display {
+    width: 100%;
+    min-width: 0;
+    min-height: 90px;
+
+    padding: 16px 12px;
+
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.matrix-display:empty {
+    display: none;
+}
+
+
+/* =========================================================
+   11. MATRIX BRACKETS AND GRID
+   ========================================================= */
+
+/*
+   JavaScript will render the matrix grid and its values.
+   These classes provide a consistent mathematical display.
+*/
+
+.matrix-grid {
+    display: grid;
+    width: max-content;
+    max-width: 100%;
+
+    gap: 6px;
+    align-items: center;
+
+    margin: 0 auto;
+}
+
+.matrix-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 52px;
+    min-height: 38px;
+    padding: 5px 7px;
+
+    text-align: center;
+}
+
+.matrix-cell input {
+    width: 100%;
+    min-width: 52px;
+    max-width: 120px;
+    min-height: 36px;
+
+    padding: 5px;
+
+    color: var(--text);
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: 4px;
+
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.matrix-cell input:focus {
+    border-color: var(--primary);
+    outline: 2px solid rgba(23, 63, 114, 0.12);
+}
+
+.matrix-value {
+    display: inline-block;
+    min-width: 35px;
+
+    color: var(--text);
+    font-family:
+        "Courier New",
+        Courier,
+        monospace;
+
+    font-size: 0.95rem;
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+.matrix-brackets {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 8px;
+
+    max-width: 100%;
+}
+
+.matrix-bracket {
+    display: flex;
+    align-items: center;
+
+    color: var(--primary);
+    font-family: Georgia, serif;
+    font-size: 3rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+
+/* =========================================================
+   12. PLACEHOLDER TEXT
+   ========================================================= */
+
+.placeholder {
+    margin: 10px 0;
+
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+}
+
+
+/* =========================================================
+   13. COPY CONTROLS
+   ========================================================= */
+
+.copy-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 16px;
+}
+
+
+/* =========================================================
+   14. OPERATION CONTROLS
+   ========================================================= */
+
+.operation-controls {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px 20px;
+    align-items: start;
+}
+
+.operation-controls .form-group {
+    margin-bottom: 0;
+}
+
+.operation-buttons {
+    grid-column: 1 / -1;
+    margin-top: 5px;
+}
+
+#modulus-group {
+    grid-column: 1 / -1;
+}
+
+.information-box {
+    margin-top: 20px;
+    padding: 14px 16px;
+
+    color: var(--primary);
+    background: var(--primary-light);
+
+    border: 1px solid #c9d9ef;
+    border-left: 4px solid var(--primary);
+
+    border-radius: var(--radius-small);
+
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   15. RESULT PANEL
+   ========================================================= */
+
+.result-panel {
+    border-top: 4px solid var(--secondary);
+}
+
+.result-display {
+    min-height: 130px;
+    padding: 22px 14px;
+
+    background: #fbfdfd;
+}
+
+.result-buttons {
+    margin-top: 18px;
+}
+
+
+/* =========================================================
+   16. HISTORY
+   ========================================================= */
+
+.history-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-bottom: 12px;
+}
+
+.history-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-item {
+    padding: 15px;
+
+    background: #fbfcfe;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+
+    border-radius: var(--radius-small);
+}
+
+.history-item h4 {
+    margin: 0 0 5px;
+
+    color: var(--primary);
+    font-size: 0.98rem;
+}
+
+.history-item p {
+    margin: 4px 0;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+.history-item code {
+    font-family:
+        "Courier New",
+        Courier,
+        monospace;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   17. APPLICATION MESSAGES
+   ========================================================= */
+
+.message-box {
+    margin: 20px 0;
+    padding: 14px 16px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.message-success {
+    color: var(--success);
+    background: var(--success-bg);
+    border-color: #b8e5cb;
+}
+
+.message-error {
+    color: var(--danger);
+    background: var(--danger-bg);
+    border-color: #f3c1bc;
+}
+
+.message-warning {
+    color: var(--warning);
+    background: var(--warning-bg);
+    border-color: #eedba2;
+}
+
+.message-info {
+    color: var(--primary);
+    background: var(--primary-light);
+    border-color: #c9d9ef;
+}
+
+
+/* =========================================================
+   18. FOOTER
+   ========================================================= */
+
+.app-footer {
+    padding: 25px 20px;
+
+    color: #e2eaf5;
+    background: var(--primary-dark);
+
+    text-align: center;
+}
+
+.app-footer p {
+    margin: 4px 0;
+}
+
+.app-footer p:first-child {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   19. RESPONSIVE DESIGN: TABLETS
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .container {
+        padding: 18px 14px 30px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .matrix-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .matrix-card {
+        padding: 18px;
+    }
+
+}
+
+
+/* =========================================================
+   20. RESPONSIVE DESIGN: MOBILE PHONES
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .app-header {
+        padding: 24px 15px;
+    }
+
+    .app-header h1 {
+        font-size: 1.65rem;
+    }
+
+    .container {
+        padding: 14px 10px 25px;
+    }
+
+    .panel {
+        padding: 15px 12px;
+        margin-bottom: 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 1.25rem;
+    }
+
+    .matrix-card {
+        padding: 13px 10px;
+    }
+
+    .matrix-card-heading h3 {
+        font-size: 1.15rem;
+    }
+
+    .form-row {
+        gap: 10px;
+    }
+
+    .operation-controls {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .operation-buttons,
+    #modulus-group {
+        grid-column: auto;
+    }
+
+    .button-group {
+        gap: 8px;
+    }
+
+    .button {
+        min-height: 40px;
+        padding: 8px 11px;
+        font-size: 0.85rem;
+    }
+
+    .button-small {
+        font-size: 0.78rem;
+    }
+
+    .matrix-display {
+        padding: 12px 6px;
+    }
+
+    .matrix-grid {
+        gap: 3px;
+    }
+
+    .matrix-cell {
+        min-width: 40px;
+        min-height: 34px;
+        padding: 3px;
+    }
+
+    .matrix-cell input {
+        min-width: 40px;
+        min-height: 34px;
+        padding: 4px 2px;
+        font-size: 0.85rem;
+    }
+
+    .matrix-value {
+        min-width: 30px;
+        font-size: 0.85rem;
+    }
+
+    .matrix-bracket {
+        font-size: 2.5rem;
+    }
+
+    .copy-controls .button {
+        flex: 1 1 auto;
+    }
+
+    .app-footer {
+        padding: 20px 12px;
+        font-size: 0.85rem;
+    }
+
+}
+
+
+/* =========================================================
+   21. ACCESSIBILITY AND PRINTING
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
+
+@media print {
+
+    body {
+        background: #ffffff;
+    }
+
+    .app-header,
+    .app-footer {
+        color: #000000;
+        background: #ffffff;
+        border-color: #000000;
+    }
+
+    .app-header p {
+        color: #000000;
+    }
+
+    .container {
+        max-width: none;
+        padding: 0;
+    }
+
+    .panel {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    button {
+        display: none !important;
+    }
+
+}
